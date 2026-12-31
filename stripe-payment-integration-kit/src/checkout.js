@@ -1,0 +1,1 @@
+async function createSession(stripe,amount){ return stripe.checkout.sessions.create({mode:'payment',line_items:[{price_data:{currency:'usd',unit_amount:Math.round(amount*100),product_data:{name:'Order'}},quantity:1}],success_url:'https://example.com/success',cancel_url:'https://example.com/cancel'}); } module.exports={createSession};
