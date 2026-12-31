@@ -76,8 +76,31 @@ select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line)
 .bar-row{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-top:10px;font-size:13.5px}
 .track{height:14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
 .wfull{width:100%;margin-top:16px}
+
+/* variant:stripe-wave */
+:root{--brand:#635bff;--brand2:#00d4ff;--bg:#eef2ff}
+.card{border-radius:20px}
+.hero{text-align:left}
+.hero{background-size:220% 220%}.kpi{border-left:5px solid var(--brand)}.cols{direction:rtl}.cols>*{direction:ltr}
+
+html{scroll-behavior:smooth}
+.hero{background-size:200% 200%;animation:gradShift 9s ease infinite}
+.hero::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-70px;top:-90px;background:rgba(255,255,255,.22);animation:floaty 6s ease-in-out infinite;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.card,.hero,.feature{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.card.in,.hero.in,.feature.in{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,18,32,.14)}
+.btn{transition:transform .25s ease,box-shadow .25s ease}.btn:hover{transform:translateY(-3px) scale(1.02)}.btn:active{transform:scale(.97)}
+.feature .big{animation:floaty 4.5s ease-in-out infinite}
+.bottomnav a{transition:all .25s ease}.bottomnav a:hover{transform:translateY(-3px)}
+input,select{transition:border-color .25s,box-shadow .25s}input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.item{transition:transform .3s ease,box-shadow .3s ease}.item:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:var(--shadow)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.hero,.feature{opacity:1;transform:none}}
+
 </style></head>
-<body>
+<body data-variant="stripe-wave">
 <header><div class="wrap bar">
 <div class="logo"><img id="logoImg" alt="Logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23635bff'/%3E%3Ctext x='50' y='68' font-size='46' text-anchor='middle'%3E💳%3C/text%3E%3C/svg%3E"><div><b id="bizName">PayKit Demo</b><span id="bizAddr">Checkout, webhooks, refunds</span></div></div>
 <button class="btn alt" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
@@ -104,4 +127,16 @@ const $=id=>document.getElementById(id);
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';};
 document.querySelectorAll('.bottomnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.bottomnav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
 $('go').onclick=()=>{const a=+$('amt').value||0,fee=a*0.029+0.30;$('out').innerHTML='💳 Charge $'+a.toFixed(2)+' → Stripe fee (2.9% + 30¢): <b>$'+fee.toFixed(2)+'</b><br>You receive: <b>$'+(a-fee).toFixed(2)+'</b> (demo estimate, rates vary by country)';};
-</script></body></html>
+</script>
+<script>
+// Scroll-reveal + KPI counters (demo animation)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.card,.hero,.feature').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el);});
+document.querySelectorAll('.kpi h2').forEach(el=>{
+ const raw=el.textContent.trim(),m=raw.match(/([\d,]+(?:\.\d+)?)/);if(!m)return;
+ const target=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,pre=raw.slice(0,m.index),suf=raw.slice(m.index+m[1].length);
+ let start=null;const step=t=>{if(!start)start=t;const p=Math.min(1,(t-start)/1200),e=1-Math.pow(1-p,3);
+  el.textContent=pre+(target*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+  if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+</script>
+</body></html>
