@@ -1,5 +1,10 @@
 # 🤖 AI Customer Support Copilot
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Now-brightgreen?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/commerce-stripe-backend/main/ai-customer-support-copilot/demo/index.html)
+
+> 🚀 **Live Demo:** https://raw.githack.com/sameerjeez88-max/commerce-stripe-backend/main/ai-customer-support-copilot/demo/index.html — mobile-first interactive demo (demo data, no setup needed).
+
+
 ![AI](https://img.shields.io/badge/AI-6A1B9A?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge) ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)
 
 > Support copilot logic: intent routing, suggested replies and escalation rules.
