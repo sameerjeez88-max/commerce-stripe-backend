@@ -1,5 +1,7 @@
 # Shopify Headless Hydrogen Store
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Now-008060?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/commerce-stripe-backend/main/shopify-headless-hydrogen-store/demo/index.html)
+
 ![Shopify](https://img.shields.io/badge/Shopify-7AB55C?style=for-the-badge&logo=shopify&logoColor=white) ![Hydrogen](https://img.shields.io/badge/Hydrogen-000000?style=for-the-badge) ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)

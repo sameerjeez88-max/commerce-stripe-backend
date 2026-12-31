@@ -1,5 +1,7 @@
 # Stripe Payment Integration Kit
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Now-635bff?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/commerce-stripe-backend/main/stripe-payment-integration-kit/demo/index.html)
+
 ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Webhooks](https://img.shields.io/badge/Webhooks-FF6F00?style=for-the-badge)
 ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)

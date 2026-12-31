@@ -1,5 +1,7 @@
 # AI Chatbot Website Widget
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Now-6d28d9?style=for-the-badge)](https://raw.githack.com/sameerjeez88-max/commerce-stripe-backend/main/ai-chatbot-website-widget/demo/index.html)
+
 ![AI](https://img.shields.io/badge/AI-6A1B9A?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white) ![REST_API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge)
 ![Experience](https://img.shields.io/badge/Experience-22%2B_Years-orange?style=for-the-badge)
 ![Projects](https://img.shields.io/badge/Projects-250%2B-blue?style=for-the-badge)
